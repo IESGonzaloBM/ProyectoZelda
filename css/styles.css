@@ -1,0 +1,474 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", "Caladea", sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+a:link, a:visited {
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+:root {
+    --color-primario: #0D6130;
+    --color-secundario: #D4AF37;
+    --color-terciario: #8B4513;
+    --color-oscuroSecundario: #B8860B;
+
+    --color-texto-primario: #2C3E50;
+    --color-texto-secundario: #7F8C8D;
+
+    --color-blanco: #ffffff;
+    --color-grisClaro: #f7f9fa;
+    --color-grisMedio: #bdc3c7;
+    --color-naranja: #e74c3c;
+    --color-verde: #27ae60;
+
+    /* TAMAÑOS DE FUENTE NORMALIZADOS (Basados en un base de 16px) */
+    --font-size-base: 1rem;       /* 16px */
+    --font-size-sm: 0.9375rem;    /* 15px */
+    --font-size-lg: 1.125rem;     /* 18px */
+    --font-size-xl: 1.5rem;       /* 24px */
+    --font-size-2xl: 2rem;        /* 32px */
+    --font-size-4xl: 4rem;        /* 64px */
+    --font-size-6xl: 6rem;        /* 96px */
+}
+
+/* ==================================== */
+/* 2. MEDIA QUERY PARA MÓVILES (Máx. 768px) */
+/* ==================================== */
+@media (max-width: 768px) {
+    .cabecera {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 5%;
+    }
+
+    .cabecera__navegador ul {
+        flex-wrap: wrap;
+        gap: 0.8rem;
+    }
+
+    .HYRULE {
+        padding: 10rem 1rem 3rem 1rem;
+    }
+
+    .HYRULE h1 {
+        font-size: var(--font-size-4xl);
+    }
+
+    .HYRULE h2 {
+        font-size: var(--font-size-lg);
+    }
+
+    .funciona, .caracteristicas, .catalogo__seccion {
+        padding: 2.5rem 5%;
+    }
+
+    .buscador__formulario {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .buscador__input, .buscador__select {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .caracteristicas__grid {
+        padding: 1rem 0; 
+        grid-template-columns: 1fr; 
+    }
+
+    .favoritos__menu, .catalogo__menu {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .favoritos__menu .sign_login, 
+    .favoritos__menu select, 
+    .catalogo__menu button {
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+        width: 100%;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 2rem;
+    }
+}
+
+body {
+    background-color: var(--color-blanco);
+    color: var(--color-texto-primario);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* ===========HEADER=========== */
+
+.cabecera {
+    padding: 1.5rem 5%;
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(13, 97, 48, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.cabecera__logo h1 {
+    font-weight: bold;
+    color: var(--color-primario);
+    background: var(--color-blanco);
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.3rem;
+}
+
+.cabecera__navegador ul {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.cabecera__navegador li a {
+    padding: 0.5rem 1rem;
+    color: white;
+    font-weight: bold;
+    transition: background-color 0.4s ease, color 0.4s ease, border-radius 0.4s ease;
+}
+
+.cabecera__navegador li a:hover {
+    background: var(--color-secundario);
+    color: var(--color-primario);
+    border-radius: 5rem;
+}
+
+/* ===========MAIN=========== */
+
+.HYRULE {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 100vh;
+    padding: 8rem 2rem 4rem 2rem;
+    background-image: linear-gradient(rgba(13, 97, 48, 0.6), rgba(13, 97, 48, 0.8)), url('../img/Img2.png');
+    background-size: cover;
+    background-position: center;
+    color: var(--color-blanco);
+    position: relative;
+    overflow: hidden;
+}
+
+.HYRULE h1 {
+    font-size: var(--font-size-6xl);
+    color: var(--color-secundario);
+    padding-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.HYRULE h2 {
+    font-size: var(--font-size-xl);
+    color: var(--color-blanco);
+    margin-bottom: 2rem;
+    font-weight: 300;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.HYRULE__text {
+    max-width: 700px;
+    font-size: var(--font-size-lg);
+    line-height: 1.8;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 1.5rem 2rem;
+    border-radius: 0.5rem;
+    color: var(--color-blanco);
+}
+
+
+
+.index {
+    display: flex;
+    flex-direction: column;
+}
+
+.funciona {
+    background-color: var(--color-grisClaro);
+    padding: 5rem 10%;
+}
+
+.caracteristicas {
+    background-color: var(--color-blanco);
+    padding: 5rem 10%;
+}
+
+.funciona__titulo, .caracteristicas__titulo {
+    text-align: center;
+    font-size: var(--font-size-2xl);
+    color: var(--color-primario);
+    padding-bottom: 1rem;
+}
+
+.buscador__formulario {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding-top: 1rem;
+}
+
+.buscador__input {
+    padding: 0.8rem;
+    border-radius: 0.3rem;
+    border: 2px solid var(--color-primario);
+    width: 40%;
+}
+
+.buscador__select {
+    background-color: var(--color-blanco);
+    color: var(--color-texto-primario);
+    cursor: pointer;
+}
+
+.estado__mensaje {
+    text-align: center;
+    padding: 1rem 0;
+    font-weight: bold;
+    min-height: 1.5rem;
+}
+
+.estado__mensaje--cargando {
+    color: var(--color-texto-secundario);
+}
+
+.estado__mensaje--error {
+    color: var(--color-naranja);
+}
+
+.estado__mensaje--exito {
+    color: var(--color-verde);
+}
+
+.estado__mensaje--info {
+    color: var(--color-terciario);
+}
+
+.caracteristicas__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    padding: 1rem 5rem;
+}
+
+.favoritos__menu, .catalogo__menu {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding-bottom: 2rem;
+}
+
+.catalogo__seccion {
+    background-color: var(--color-grisClaro);
+    padding: 5rem 10%;
+}
+
+.recordatorio__frase {
+    text-align: center;
+    font-size: var(--font-size-2xl);
+    color: var(--color-primario);
+    padding: 2rem 0;
+}
+
+.catalogo__contenedor-tabla {
+    overflow-x: auto;
+}
+
+.catalogo__tabla {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+    background: var(--color-blanco);
+}
+
+.catalogo__tabla thead {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+.catalogo__tabla th, .catalogo__tabla td {
+    padding: 1rem;
+}
+
+.catalogo__tabla strong {
+    font-weight: bold;
+}
+
+.tabla__mensaje {
+    text-align: center;
+}
+
+.sign_login {
+    border: none;
+    border-radius: 0.3rem;
+    background: var(--color-terciario);
+    padding: 0.8rem 1.8rem;
+    color: white;
+    font-weight: bold;
+    font-size: var(--font-size-base);
+    transition: background-color 0.3s;
+    cursor: pointer;
+}
+
+/* He consultado por internte esta sintaxis por facilidad */
+.sign_login:hover:not(:disabled) {
+    background: var(--color-secundario);
+}
+
+.boton--secundario {
+    background: var(--color-oscuroSecundario);
+}
+
+.boton--peligro {
+    background: var(--color-naranja);
+}
+.boton--peligro:hover {
+    background: #c0392b;
+}
+
+.boton--activado {
+    background: var(--color-terciario);
+    cursor: pointer;
+    opacity: 1;
+}
+
+.boton--inactivo {
+    background: var(--color-grisMedio);
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.card {
+    background-color: var(--color-blanco);
+    border-radius: 0.8rem;
+    padding: 1.5rem;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: rgba(0, 0, 0, 0.2) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -2px;
+}
+
+.card__title {
+    font-weight: bold;
+    font-size: var(--font-size-lg);
+    color: var(--color-primario);
+}
+
+.card__subtitulo {
+    font-size: 0.8rem;
+    color: var(--color-grisMedio);
+}
+
+.card__desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-texto-secundario);
+    display: block; 
+    line-height: 1.5;    
+    max-height: 4.5em;    
+    overflow: hidden;      
+}
+
+.card__btn {
+    align-self: flex-start;
+    margin-top: auto; /* Aqui he tenido que usar margin, perdon :( */
+    background: transparent;
+    border: 2px solid var(--color-secundario);
+    color: var(--color-secundario);
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.3rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.card__btn:hover {
+    background: var(--color-secundario);
+    color: white;
+}
+
+.card__btn--active {
+    background: var(--color-secundario);
+    color: white;
+}
+
+.card__btn--borrar {
+    border-color: var(--color-naranja);
+    color: var(--color-naranja);
+}
+
+.card__btn--borrar:hover {
+    background: var(--color-naranja);
+    color: white;
+}
+
+.fila-par {
+    background-color: var(--color-grisClaro);
+}
+
+/* ===========FOOTER=========== */
+
+.footer {
+    background: var(--color-primario);
+    color: white;
+    padding: 4rem 2rem 2rem 2rem;
+    display: flex;
+    justify-content: space-around;
+}
+
+.footer__redes {
+    text-align: center;
+}
+
+.footer__redes h2 {
+    padding-bottom: 1rem;
+}
+
+
+/* Clases utilitarias extraídas del HTML */
+.imagen-decorativa {
+    max-width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 1rem;
+    margin: 1rem auto;
+    display: block;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.favoritos__select {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}

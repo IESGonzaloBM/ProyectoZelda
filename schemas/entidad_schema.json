@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Entidad Zelda",
+  "description": "Esquema JSON para validar una entidad devuelta por la Zelda API",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Identificador único de la entidad"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nombre de la entidad"
+    },
+    "description": {
+      "type": "string",
+      "description": "Descripción detallada de la entidad"
+    }
+  },
+  "required": ["id", "name", "description"],
+  "additionalProperties": true
+}

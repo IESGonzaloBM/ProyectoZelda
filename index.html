@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enciclopedia Hyrule</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <meta name="description" content="Enciclopedia del universo The Legend of Zelda">
+</head>
+<body>
+    <header class="cabecera">
+        <a href="index.html" class="cabecera__logo"><h1>HYRULE</h1></a>
+        <nav class="cabecera__navegador">
+            <ul>
+                <li><a href="#buscador">Buscador</a></li>
+                <li><a href="#favoritos">Favoritos</a></li>
+                <li><a href="#catalogo">Catalogo XML</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="index">
+        <!-- Portada -->
+        <section class="HYRULE">
+            <h1>ENCICLOPEDIA HYRULE</h1>
+            <h2>Explora el universo de The Legend of Zelda</h2>
+            <p class="HYRULE__text">
+                Busca personajes y monstruos en tiempo real mediante la Zelda API, guardalos en tus favoritos en la nube y consulta nuestro catalogo historico.
+            </p>
+        </section>
+    
+        <!-- Bloque 1: API -->
+        <section id="buscador" class="funciona">
+            <h2 class="funciona__titulo">Buscador con Zelda API</h2>
+            <img src="img/Img4.jpg" alt="Arte de Zelda" class="imagen-decorativa">
+    
+            <form class="buscador__formulario" onsubmit="event.preventDefault();">
+                <select id="buscadorTipo" class="sign_login buscador__select">
+                    <option value="characters">Personajes</option>
+                    <option value="monsters">Monstruos</option>
+                </select>
+                <input type="text" id="buscadorInput" class="buscador__input" placeholder="Buscar por nombre..." autocomplete="off">
+            </form>
+    
+            <p id="buscadorEstado" class="estado__mensaje"></p>
+    
+            <section id="resultadosGrid" class="caracteristicas__grid">
+                <!-- TODO: Resultados por JS, dejar vacio -->
+            </section>
+        </section>
+    
+        <!-- Bloque 2: Firebase -->
+        <section id="favoritos" class="caracteristicas">
+            <h2 class="caracteristicas__titulo">Favoritos</h2>
+            <menu class="favoritos__menu"><select id="filtroTipoFav" class="sign_login buscador__select favoritos__select"><option value="todos">Todos</option><option value="characters">Personajes</option><option value="monsters">Monstruos</option></select>
+                <select id="ordenFav" class="sign_login buscador__select favoritos__select"><option value="defecto">Sin ordenar</option><option value="az">Nombre (A-Z)</option><option value="za">Nombre (Z-A)</option><option value="recientes">Más recientes</option><option value="antiguos">Más antiguos</option></select>
+                <button id="btnRestaurar" class="sign_login boton--secundario">Mostrar Todos</button>
+                <button id="btnVaciarFavoritos" class="sign_login boton--peligro">Vaciar Lista</button>
+            </menu>
+    
+            <p id="favoritosEstado" class="estado__mensaje">Conectando con Firestore...</p>
+    
+            <section id="favoritosGrid" class="caracteristicas__grid">
+                <!-- TODO: Favoritos por JS, dejar vacio -->
+            </section>
+        </section>
+    
+        <!-- Bloque 3: XML -->
+        <section id="catalogo" class="recordatorio catalogo__seccion">
+            <h2 class="recordatorio__frase">Catalogo de Juegos</h2>
+            <img src="img/Img1.jpg" alt="Arte clasico Zelda" class="imagen-decorativa">
+    
+            <menu class="catalogo__menu">   
+                <button id="btnCargarXML" class="sign_login">Cargar XML</button>
+                <button id="btnExportarCSV" class="sign_login boton--inactivo" disabled>Exportar CSV</button>
+            </menu>
+    
+            <article class="catalogo__contenedor-tabla">
+                <table class="catalogo__tabla">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Titulo</th>
+                            <th>Plataforma</th>
+                            <th>Ano</th>
+                            <th>Puntuacion</th>
+                        </tr>
+                    </thead>
+                    <tbody id="catalogoBody">
+                        <tr>
+                            <td colspan="5" class="tabla__mensaje">Haz clic en "Cargar XML" para visualizar los datos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </article>
+        </section>
+    </main>
+    
+    <footer class="footer">
+        <section class="footer__redes">
+            <h2>ENCICLOPEDIA HYRULE</h2>
+            <article class="footer__redes--text">
+                <p>&copy; 2026 Proyecto 3</p>
+                <p>Lenguaje de Marcas - API, XML, Firebase</p>
+            </article>
+        </section>
+    </footer>
+    <!-- Solo usamos ui porque es donde trabajamos, usando todos los modulos exportados/importados -->
+    <script type="module" src="js/ui.js"></script>
+</body>
+</html>
